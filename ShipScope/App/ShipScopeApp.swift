@@ -17,6 +17,12 @@ struct ShipScopeApp: App {
             RootTabView()
                 .preferredColorScheme(themePreference.colorScheme)
                 .tint(BlueprintTheme.accentSignal)
+                .onAppear {
+                    BlueprintNavigation.applyWindowInterfaceStyle(themePreference)
+                }
+                .onChange(of: preferredThemeRaw) { _, _ in
+                    BlueprintNavigation.applyWindowInterfaceStyle(themePreference)
+                }
         }
     }
 }

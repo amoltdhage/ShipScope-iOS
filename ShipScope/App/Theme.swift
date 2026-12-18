@@ -98,16 +98,23 @@ enum BlueprintNavigation {
     @MainActor
     static func configureNavigationBarAppearance() {
         let appearance = UINavigationBarAppearance()
-        appearance.configureWithOpaqueBackground()
-        appearance.backgroundColor = UIColor(BlueprintTheme.inkBackground)
-        appearance.shadowColor = UIColor(BlueprintTheme.inkHairline)
-        appearance.titleTextAttributes = [
-            .foregroundColor: UIColor(BlueprintTheme.textPrimary)
-        ]
-        appearance.largeTitleTextAttributes = [
-            .foregroundColor: UIColor(BlueprintTheme.textPrimary)
-        ]
+        appearance.configureWithDefaultBackground()
         UINavigationBar.appearance().standardAppearance = appearance
-        UINavigationBar.appearance().scrollEdgeAppearance = appearance
+        UINavigationBar.appearance().scrollEdgeAppearance = nil
+    }
+
+    @MainActor
+    static func applyWindowInterfaceStyle(_ preference: AppColorSchemePreference) {
+        let style: UIUserInterfaceStyle = switch preference {
+        case .system: .unspecified
+        case .dark: .dark
+        case .light: .light
+        }
+        for scene in UIApplication.shared.connectedScenes {
+            guard let windowScene = scene as? UIWindowScene else { continue }
+            for window in windowScene.windows {
+                window.overrideUserInterfaceStyle = style
+            }
+        }
     }
 }
