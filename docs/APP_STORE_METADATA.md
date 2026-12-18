@@ -27,13 +27,16 @@ Built 100% offline in pure SwiftUI with no accounts, no tracking, and no third-p
 
 ## App Review Notes
 
-- Tap **Crash Analyzer** and select any row under **Samples** (e.g., *Force unwrap of nil*) to view a full parsed crash report immediately.
+- Open the **Crashes** tab and tap any row under **Sample Traces** (e.g., *Force unwrap of nil*) to view a full parsed crash report immediately.
 - No login or external backend is required; **Network** requests are strictly user-initiated.
 
-## 6.9" Screenshot Plan (Dark Theme)
+## 6.9" Screenshots (Dark Theme)
 
-1. `01-crash-report.png` — Parsed `ShopMate [4312]` report showing `EXC_BAD_INSTRUCTION`, severity meter, and highlighted app frame.
-2. `02-crash-input.png` — Crash Analyzer input terminal and 5 sample crash rows.
-3. `03-network-inspector.png` — Completed HTTP response card with status chip, formatted JSON, and `cURL Equivalent` disclosure.
-4. `04-performance.png` — Live Memory, CPU, Thermal State, and Lifecycle sampling cards.
-5. `05-accessibility.png` — WCAG Self-Audit pass summary and Contrast Calculator swatch.
+Captured in [`docs/screenshots/`](screenshots/):
+
+1. `01-crash-report.png` — Parsed `ShopMate [4312]` report showing `EXC_BAD_INSTRUCTION · Critical`, severity meter, explanation, and fixes.
+2. `02-crash-analyzer.png` — Crash Analyzer input terminal and 5 sample traces.
+3. `03-network-inspector.png` — Network Inspector request builder, endpoint presets, and replay history.
+4. `04-performance.png` — Live Memory, 30s CPU/Memory sparklines, Power & Thermal, and Lifecycle sampling cards.
+5. `05-accessibility.png` — WCAG Self-Audit pass summary (`6 Pass`, `0 Fail`) and criteria breakdown.
+6. `06-settings.png` — Theme/log size controls, live monospace preview, and engineering summary.
