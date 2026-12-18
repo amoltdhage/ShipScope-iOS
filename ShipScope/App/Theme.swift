@@ -127,17 +127,9 @@ enum BlueprintNavigation {
         standardNav.titleTextAttributes = [.foregroundColor: textPrimary]
         standardNav.largeTitleTextAttributes = [.foregroundColor: textPrimary]
 
-        // Scroll-edge (top at rest) navigation appearance: matches background cleanly without divider
-        let scrollEdgeNav = UINavigationBarAppearance()
-        scrollEdgeNav.configureWithOpaqueBackground()
-        scrollEdgeNav.backgroundColor = background
-        scrollEdgeNav.shadowColor = .clear
-        scrollEdgeNav.titleTextAttributes = [.foregroundColor: textPrimary]
-        scrollEdgeNav.largeTitleTextAttributes = [.foregroundColor: textPrimary]
-
         UINavigationBar.appearance().standardAppearance = standardNav
         UINavigationBar.appearance().compactAppearance = standardNav
-        UINavigationBar.appearance().scrollEdgeAppearance = scrollEdgeNav
+        UINavigationBar.appearance().scrollEdgeAppearance = nil
 
         // Tab bar appearance: clear selected vs unselected contrast across all tabs
         let tabAppearance = UITabBarAppearance()
@@ -186,7 +178,5 @@ extension View {
         self
             .navigationTitle(title)
             .navigationBarTitleDisplayMode(displayMode)
-            .toolbarBackground(BlueprintTheme.inkBackground, for: .navigationBar)
-            .toolbarBackground(.visible, for: .navigationBar)
     }
 }
