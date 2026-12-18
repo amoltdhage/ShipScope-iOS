@@ -1,0 +1,720 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 60;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10000010000000000000001 /* ShipScopeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000010000000000000001 /* ShipScopeApp.swift */; };
+		A10000020000000000000001 /* RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000020000000000000001 /* RootTabView.swift */; };
+		A10000030000000000000001 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000030000000000000001 /* Theme.swift */; };
+		A10000040000000000000001 /* OverlineLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000040000000000000001 /* OverlineLabel.swift */; };
+		A10000050000000000000001 /* ScopeCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000050000000000000001 /* ScopeCard.swift */; };
+		A10000060000000000000001 /* StatusChip.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000060000000000000001 /* StatusChip.swift */; };
+		A10000070000000000000001 /* MeterBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000070000000000000001 /* MeterBar.swift */; };
+		A10000080000000000000001 /* TerminalBlock.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000080000000000000001 /* TerminalBlock.swift */; };
+		A10000090000000000000001 /* NumberBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000090000000000000001 /* NumberBadge.swift */; };
+		A100000A0000000000000001 /* CrashAnalyzerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000A0000000000000001 /* CrashAnalyzerView.swift */; };
+		A100000B0000000000000001 /* CrashReportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000B0000000000000001 /* CrashReportView.swift */; };
+		A100000C0000000000000001 /* NetworkInspectorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000C0000000000000001 /* NetworkInspectorView.swift */; };
+		A100000D0000000000000001 /* DeviceMetricsMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000D0000000000000001 /* DeviceMetricsMonitor.swift */; };
+		A100000E0000000000000001 /* PerformanceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000E0000000000000001 /* PerformanceView.swift */; };
+		A100000F0000000000000001 /* AccessibilityView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000F0000000000000001 /* AccessibilityView.swift */; };
+		A10000100000000000000001 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000100000000000000001 /* SettingsView.swift */; };
+		A10000110000000000000001 /* Color+Hex.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000110000000000000001 /* Color+Hex.swift */; };
+		A10000120000000000000001 /* Haptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000120000000000000001 /* Haptics.swift */; };
+		A10000130000000000000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B10000130000000000000001 /* Assets.xcassets */; };
+		A10000140000000000000001 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = B10000140000000000000001 /* PrivacyInfo.xcprivacy */; };
+		A10000150000000000000001 /* ShipScopeCore in Frameworks */ = {isa = PBXBuildFile; productRef = E10000010000000000000001 /* ShipScopeCore */; };
+		A20000010000000000000001 /* CrashLogParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000010000000000000001 /* CrashLogParserTests.swift */; };
+		A20000020000000000000001 /* NetworkServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000020000000000000001 /* NetworkServiceTests.swift */; };
+		A20000030000000000000001 /* MemoryPressureAdvisorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000030000000000000001 /* MemoryPressureAdvisorTests.swift */; };
+		A20000040000000000000001 /* ContrastCalculatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000040000000000000001 /* ContrastCalculatorTests.swift */; };
+		A20000050000000000000001 /* ShipScopeCore in Frameworks */ = {isa = PBXBuildFile; productRef = E10000020000000000000001 /* ShipScopeCore */; };
+		A30000010000000000000001 /* ShipScopeUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B30000010000000000000001 /* ShipScopeUITests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		C10000010000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D10000010000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = T10000010000000000000001;
+			remoteInfo = ShipScope;
+		};
+		C10000020000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D10000010000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = T10000010000000000000001;
+			remoteInfo = ShipScope;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		B10000010000000000000001 /* ShipScopeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShipScopeApp.swift; sourceTree = "<group>"; };
+		B10000020000000000000001 /* RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootTabView.swift; sourceTree = "<group>"; };
+		B10000030000000000000001 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		B10000040000000000000001 /* OverlineLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlineLabel.swift; sourceTree = "<group>"; };
+		B10000050000000000000001 /* ScopeCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScopeCard.swift; sourceTree = "<group>"; };
+		B10000060000000000000001 /* StatusChip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusChip.swift; sourceTree = "<group>"; };
+		B10000070000000000000001 /* MeterBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeterBar.swift; sourceTree = "<group>"; };
+		B10000080000000000000001 /* TerminalBlock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TerminalBlock.swift; sourceTree = "<group>"; };
+		B10000090000000000000001 /* NumberBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NumberBadge.swift; sourceTree = "<group>"; };
+		B100000A0000000000000001 /* CrashAnalyzerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CrashAnalyzerView.swift; sourceTree = "<group>"; };
+		B100000B0000000000000001 /* CrashReportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CrashReportView.swift; sourceTree = "<group>"; };
+		B100000C0000000000000001 /* NetworkInspectorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkInspectorView.swift; sourceTree = "<group>"; };
+		B100000D0000000000000001 /* DeviceMetricsMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceMetricsMonitor.swift; sourceTree = "<group>"; };
+		B100000E0000000000000001 /* PerformanceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PerformanceView.swift; sourceTree = "<group>"; };
+		B100000F0000000000000001 /* AccessibilityView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessibilityView.swift; sourceTree = "<group>"; };
+		B10000100000000000000001 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		B10000110000000000000001 /* Color+Hex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color+Hex.swift"; sourceTree = "<group>"; };
+		B10000120000000000000001 /* Haptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Haptics.swift; sourceTree = "<group>"; };
+		B10000130000000000000001 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B10000140000000000000001 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		B10000150000000000000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B20000010000000000000001 /* CrashLogParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CrashLogParserTests.swift; sourceTree = "<group>"; };
+		B20000020000000000000001 /* NetworkServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkServiceTests.swift; sourceTree = "<group>"; };
+		B20000030000000000000001 /* MemoryPressureAdvisorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemoryPressureAdvisorTests.swift; sourceTree = "<group>"; };
+		B20000040000000000000001 /* ContrastCalculatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContrastCalculatorTests.swift; sourceTree = "<group>"; };
+		B30000010000000000000001 /* ShipScopeUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShipScopeUITests.swift; sourceTree = "<group>"; };
+		P10000010000000000000001 /* ShipScope.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ShipScope.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		P10000020000000000000001 /* ShipScopeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ShipScopeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		P10000030000000000000001 /* ShipScopeUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ShipScopeUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		F10000010000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000150000000000000001 /* ShipScopeCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F10000020000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A20000050000000000000001 /* ShipScopeCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F10000030000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		G10000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				G10000010000000000000001 /* ShipScope */,
+				G100000E0000000000000001 /* ShipScopeTests */,
+				G100000F0000000000000001 /* ShipScopeUITests */,
+				G10000FF0000000000000001 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		G10000010000000000000001 /* ShipScope */ = {
+			isa = PBXGroup;
+			children = (
+				G10000020000000000000001 /* App */,
+				G10000040000000000000001 /* Features */,
+				G100000A0000000000000001 /* Shared */,
+				G100000C0000000000000001 /* Resources */,
+			);
+			path = ShipScope;
+			sourceTree = "<group>";
+		};
+		G10000020000000000000001 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				B10000010000000000000001 /* ShipScopeApp.swift */,
+				B10000020000000000000001 /* RootTabView.swift */,
+				B10000030000000000000001 /* Theme.swift */,
+				G10000030000000000000001 /* Components */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		G10000030000000000000001 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				B10000040000000000000001 /* OverlineLabel.swift */,
+				B10000050000000000000001 /* ScopeCard.swift */,
+				B10000060000000000000001 /* StatusChip.swift */,
+				B10000070000000000000001 /* MeterBar.swift */,
+				B10000080000000000000001 /* TerminalBlock.swift */,
+				B10000090000000000000001 /* NumberBadge.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		G10000040000000000000001 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				G10000050000000000000001 /* CrashAnalyzer */,
+				G10000060000000000000001 /* Network */,
+				G10000070000000000000001 /* Performance */,
+				G10000080000000000000001 /* Accessibility */,
+				G10000090000000000000001 /* Settings */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		G10000050000000000000001 /* CrashAnalyzer */ = {
+			isa = PBXGroup;
+			children = (
+				B100000A0000000000000001 /* CrashAnalyzerView.swift */,
+				B100000B0000000000000001 /* CrashReportView.swift */,
+			);
+			path = CrashAnalyzer;
+			sourceTree = "<group>";
+		};
+		G10000060000000000000001 /* Network */ = {
+			isa = PBXGroup;
+			children = (
+				B100000C0000000000000001 /* NetworkInspectorView.swift */,
+			);
+			path = Network;
+			sourceTree = "<group>";
+		};
+		G10000070000000000000001 /* Performance */ = {
+			isa = PBXGroup;
+			children = (
+				B100000D0000000000000001 /* DeviceMetricsMonitor.swift */,
+				B100000E0000000000000001 /* PerformanceView.swift */,
+			);
+			path = Performance;
+			sourceTree = "<group>";
+		};
+		G10000080000000000000001 /* Accessibility */ = {
+			isa = PBXGroup;
+			children = (
+				B100000F0000000000000001 /* AccessibilityView.swift */,
+			);
+			path = Accessibility;
+			sourceTree = "<group>";
+		};
+		G10000090000000000000001 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				B10000100000000000000001 /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		G100000A0000000000000001 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				G100000B0000000000000001 /* Extensions */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		G100000B0000000000000001 /* Extensions */ = {
+			isa = PBXGroup;
+			children = (
+				B10000110000000000000001 /* Color+Hex.swift */,
+				B10000120000000000000001 /* Haptics.swift */,
+			);
+			path = Extensions;
+			sourceTree = "<group>";
+		};
+		G100000C0000000000000001 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				B10000130000000000000001 /* Assets.xcassets */,
+				B10000140000000000000001 /* PrivacyInfo.xcprivacy */,
+				B10000150000000000000001 /* Info.plist */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		G100000E0000000000000001 /* ShipScopeTests */ = {
+			isa = PBXGroup;
+			children = (
+				B20000010000000000000001 /* CrashLogParserTests.swift */,
+				B20000020000000000000001 /* NetworkServiceTests.swift */,
+				B20000030000000000000001 /* MemoryPressureAdvisorTests.swift */,
+				B20000040000000000000001 /* ContrastCalculatorTests.swift */,
+			);
+			path = ShipScopeTests;
+			sourceTree = "<group>";
+		};
+		G100000F0000000000000001 /* ShipScopeUITests */ = {
+			isa = PBXGroup;
+			children = (
+				B30000010000000000000001 /* ShipScopeUITests.swift */,
+			);
+			path = ShipScopeUITests;
+			sourceTree = "<group>";
+		};
+		G10000FF0000000000000001 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				P10000010000000000000001 /* ShipScope.app */,
+				P10000020000000000000001 /* ShipScopeTests.xctest */,
+				P10000030000000000000001 /* ShipScopeUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		T10000010000000000000001 /* ShipScope */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = L10000020000000000000001 /* Build configuration list for PBXNativeTarget "ShipScope" */;
+			buildPhases = (
+				S10000010000000000000001 /* Sources */,
+				F10000010000000000000001 /* Frameworks */,
+				R10000010000000000000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ShipScope;
+			packageProductDependencies = (
+				E10000010000000000000001 /* ShipScopeCore */,
+			);
+			productName = ShipScope;
+			productReference = P10000010000000000000001 /* ShipScope.app */;
+			productType = "com.apple.product-type.application";
+		};
+		T10000020000000000000001 /* ShipScopeTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = L10000030000000000000001 /* Build configuration list for PBXNativeTarget "ShipScopeTests" */;
+			buildPhases = (
+				S10000020000000000000001 /* Sources */,
+				F10000020000000000000001 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D20000010000000000000001 /* PBXTargetDependency */,
+			);
+			name = ShipScopeTests;
+			packageProductDependencies = (
+				E10000020000000000000001 /* ShipScopeCore */,
+			);
+			productName = ShipScopeTests;
+			productReference = P10000020000000000000001 /* ShipScopeTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		T10000030000000000000001 /* ShipScopeUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = L10000040000000000000001 /* Build configuration list for PBXNativeTarget "ShipScopeUITests" */;
+			buildPhases = (
+				S10000030000000000000001 /* Sources */,
+				F10000030000000000000001 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D20000020000000000000001 /* PBXTargetDependency */,
+			);
+			name = ShipScopeUITests;
+			productName = ShipScopeUITests;
+			productReference = P10000030000000000000001 /* ShipScopeUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		D10000010000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 2720;
+				TargetAttributes = {
+					T10000010000000000000001 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					T10000020000000000000001 = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = T10000010000000000000001;
+					};
+					T10000030000000000000001 = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = T10000010000000000000001;
+					};
+				};
+			};
+			buildConfigurationList = L10000010000000000000001 /* Build configuration list for PBXProject "ShipScope" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = G10000000000000000000001;
+			packageReferences = (
+				K10000010000000000000001 /* XCLocalSwiftPackageReference "." */,
+			);
+			productRefGroup = G10000FF0000000000000001 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				T10000010000000000000001 /* ShipScope */,
+				T10000020000000000000001 /* ShipScopeTests */,
+				T10000030000000000000001 /* ShipScopeUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		R10000010000000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000130000000000000001 /* Assets.xcassets in Resources */,
+				A10000140000000000000001 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		S10000010000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000010000000000000001 /* ShipScopeApp.swift in Sources */,
+				A10000020000000000000001 /* RootTabView.swift in Sources */,
+				A10000030000000000000001 /* Theme.swift in Sources */,
+				A10000040000000000000001 /* OverlineLabel.swift in Sources */,
+				A10000050000000000000001 /* ScopeCard.swift in Sources */,
+				A10000060000000000000001 /* StatusChip.swift in Sources */,
+				A10000070000000000000001 /* MeterBar.swift in Sources */,
+				A10000080000000000000001 /* TerminalBlock.swift in Sources */,
+				A10000090000000000000001 /* NumberBadge.swift in Sources */,
+				A100000A0000000000000001 /* CrashAnalyzerView.swift in Sources */,
+				A100000B0000000000000001 /* CrashReportView.swift in Sources */,
+				A100000C0000000000000001 /* NetworkInspectorView.swift in Sources */,
+				A100000D0000000000000001 /* DeviceMetricsMonitor.swift in Sources */,
+				A100000E0000000000000001 /* PerformanceView.swift in Sources */,
+				A100000F0000000000000001 /* AccessibilityView.swift in Sources */,
+				A10000100000000000000001 /* SettingsView.swift in Sources */,
+				A10000110000000000000001 /* Color+Hex.swift in Sources */,
+				A10000120000000000000001 /* Haptics.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		S10000020000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A20000010000000000000001 /* CrashLogParserTests.swift in Sources */,
+				A20000020000000000000001 /* NetworkServiceTests.swift in Sources */,
+				A20000030000000000000001 /* MemoryPressureAdvisorTests.swift in Sources */,
+				A20000040000000000000001 /* ContrastCalculatorTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		S10000030000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A30000010000000000000001 /* ShipScopeUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		D20000010000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = T10000010000000000000001 /* ShipScope */;
+			targetProxy = C10000010000000000000001 /* PBXContainerItemProxy */;
+		};
+		D20000020000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = T10000010000000000000001 /* ShipScope */;
+			targetProxy = C10000020000000000000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		BC1000010000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		BC1000020000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		BC2000010000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ShipScope/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.shipscope.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		BC2000020000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ShipScope/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.shipscope.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		BC3000010000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.shipscope.app.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ShipScope.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ShipScope";
+			};
+			name = Debug;
+		};
+		BC3000020000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.shipscope.app.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ShipScope.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ShipScope";
+			};
+			name = Release;
+		};
+		BC4000010000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.shipscope.app.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = ShipScope;
+			};
+			name = Debug;
+		};
+		BC4000020000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.shipscope.app.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = ShipScope;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		L10000010000000000000001 /* Build configuration list for PBXProject "ShipScope" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BC1000010000000000000001 /* Debug */,
+				BC1000020000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		L10000020000000000000001 /* Build configuration list for PBXNativeTarget "ShipScope" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BC2000010000000000000001 /* Debug */,
+				BC2000020000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		L10000030000000000000001 /* Build configuration list for PBXNativeTarget "ShipScopeTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BC3000010000000000000001 /* Debug */,
+				BC3000020000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		L10000040000000000000001 /* Build configuration list for PBXNativeTarget "ShipScopeUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BC4000010000000000000001 /* Debug */,
+				BC4000020000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		K10000010000000000000001 /* XCLocalSwiftPackageReference "." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = .;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		E10000010000000000000001 /* ShipScopeCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = K10000010000000000000001 /* XCLocalSwiftPackageReference "." */;
+			productName = ShipScopeCore;
+		};
+		E10000020000000000000001 /* ShipScopeCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = K10000010000000000000001 /* XCLocalSwiftPackageReference "." */;
+			productName = ShipScopeCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = D10000010000000000000001 /* Project object */;
+}
