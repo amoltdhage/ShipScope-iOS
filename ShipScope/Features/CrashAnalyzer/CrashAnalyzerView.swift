@@ -113,7 +113,7 @@ struct CrashAnalyzerView: View {
             .contentMargins(.bottom, 12, for: .scrollContent)
             .blueprintKeyboardDismissal()
             .background(BlueprintTheme.inkBackground.ignoresSafeArea())
-            .navigationTitle("Crash Analyzer")
+            .blueprintStickyNavigation(title: "Crash Analyzer")
             .toolbar {
                 if let report = store.activeReport {
                     ToolbarItem(placement: .topBarTrailing) {

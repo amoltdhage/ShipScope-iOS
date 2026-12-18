@@ -5,7 +5,10 @@ struct ShipScopeApp: App {
     @AppStorage("preferredTheme") private var preferredThemeRaw: String = AppColorSchemePreference.dark.rawValue
 
     init() {
-        BlueprintNavigation.configureNavigationBarAppearance()
+        let savedRaw = UserDefaults.standard.string(forKey: "preferredTheme")
+            ?? AppColorSchemePreference.dark.rawValue
+        let initialPref = AppColorSchemePreference(rawValue: savedRaw) ?? .dark
+        BlueprintNavigation.configureAppearances(for: initialPref)
     }
 
     private var themePreference: AppColorSchemePreference {

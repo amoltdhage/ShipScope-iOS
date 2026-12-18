@@ -28,7 +28,7 @@ struct SettingsView: View {
             }
             .contentMargins(.bottom, 12, for: .scrollContent)
             .background(BlueprintTheme.inkBackground.ignoresSafeArea())
-            .navigationTitle("Settings")
+            .blueprintStickyNavigation(title: "Settings")
         }
     }
 

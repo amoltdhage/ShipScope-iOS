@@ -96,11 +96,68 @@ enum LogFontScale: String, CaseIterable, Identifiable {
 
 enum BlueprintNavigation {
     @MainActor
-    static func configureNavigationBarAppearance() {
-        let appearance = UINavigationBarAppearance()
-        appearance.configureWithDefaultBackground()
-        UINavigationBar.appearance().standardAppearance = appearance
-        UINavigationBar.appearance().scrollEdgeAppearance = nil
+    static func configureAppearances(for preference: AppColorSchemePreference = .dark) {
+        let isDark: Bool = switch preference {
+        case .dark: true
+        case .light: false
+        case .system: UITraitCollection.current.userInterfaceStyle == .dark
+        }
+
+        let background = isDark
+            ? UIColor(red: 0x10 / 255.0, green: 0x13 / 255.0, blue: 0x12 / 255.0, alpha: 1)
+            : UIColor(red: 0xF4 / 255.0, green: 0xF3 / 255.0, blue: 0xEF / 255.0, alpha: 1)
+        let hairline = isDark
+            ? UIColor(red: 0x2B / 255.0, green: 0x32 / 255.0, blue: 0x30 / 255.0, alpha: 1)
+            : UIColor(red: 0xD8 / 255.0, green: 0xD6 / 255.0, blue: 0xCE / 255.0, alpha: 1)
+        let textPrimary = isDark
+            ? UIColor(red: 0xE9 / 255.0, green: 0xEC / 255.0, blue: 0xE9 / 255.0, alpha: 1)
+            : UIColor(red: 0x1A / 255.0, green: 0x1D / 255.0, blue: 0x1B / 255.0, alpha: 1)
+        let textSecondary = isDark
+            ? UIColor(red: 0x9B / 255.0, green: 0xA3 / 255.0, blue: 0x9D / 255.0, alpha: 1)
+            : UIColor(red: 0x5E / 255.0, green: 0x66 / 255.0, blue: 0x5F / 255.0, alpha: 1)
+        let accent = isDark
+            ? UIColor(red: 0xF2 / 255.0, green: 0xC9 / 255.0, blue: 0x4C / 255.0, alpha: 1)
+            : UIColor(red: 0xB0 / 255.0, green: 0x7E / 255.0, blue: 0x00 / 255.0, alpha: 1)
+
+        // Standard (scrolled / sticky inline) navigation appearance: opaque surface + hairline separator
+        let standardNav = UINavigationBarAppearance()
+        standardNav.configureWithOpaqueBackground()
+        standardNav.backgroundColor = background
+        standardNav.shadowColor = hairline
+        standardNav.titleTextAttributes = [.foregroundColor: textPrimary]
+        standardNav.largeTitleTextAttributes = [.foregroundColor: textPrimary]
+
+        // Scroll-edge (top at rest) navigation appearance: matches background cleanly without divider
+        let scrollEdgeNav = UINavigationBarAppearance()
+        scrollEdgeNav.configureWithOpaqueBackground()
+        scrollEdgeNav.backgroundColor = background
+        scrollEdgeNav.shadowColor = .clear
+        scrollEdgeNav.titleTextAttributes = [.foregroundColor: textPrimary]
+        scrollEdgeNav.largeTitleTextAttributes = [.foregroundColor: textPrimary]
+
+        UINavigationBar.appearance().standardAppearance = standardNav
+        UINavigationBar.appearance().compactAppearance = standardNav
+        UINavigationBar.appearance().scrollEdgeAppearance = scrollEdgeNav
+
+        // Tab bar appearance: clear selected vs unselected contrast across all tabs
+        let tabAppearance = UITabBarAppearance()
+        tabAppearance.configureWithDefaultBackground()
+        let itemAppearances = [
+            tabAppearance.stackedLayoutAppearance,
+            tabAppearance.inlineLayoutAppearance,
+            tabAppearance.compactInlineLayoutAppearance
+        ]
+        for item in itemAppearances {
+            item.selected.iconColor = accent
+            item.selected.titleTextAttributes = [.foregroundColor: accent]
+            item.normal.iconColor = textSecondary
+            item.normal.titleTextAttributes = [.foregroundColor: textSecondary]
+        }
+
+        UITabBar.appearance().standardAppearance = tabAppearance
+        UITabBar.appearance().scrollEdgeAppearance = tabAppearance
+        UITabBar.appearance().tintColor = accent
+        UITabBar.appearance().unselectedItemTintColor = textSecondary
     }
 
     @MainActor
@@ -116,5 +173,20 @@ enum BlueprintNavigation {
                 window.overrideUserInterfaceStyle = style
             }
         }
+        configureAppearances(for: preference)
+    }
+}
+
+extension View {
+    /// Ensures the navigation title remains visible and anchored cleanly while scrolling.
+    func blueprintStickyNavigation(
+        title: String,
+        displayMode: NavigationBarItem.TitleDisplayMode = .large
+    ) -> some View {
+        self
+            .navigationTitle(title)
+            .navigationBarTitleDisplayMode(displayMode)
+            .toolbarBackground(BlueprintTheme.inkBackground, for: .navigationBar)
+            .toolbarBackground(.visible, for: .navigationBar)
     }
 }

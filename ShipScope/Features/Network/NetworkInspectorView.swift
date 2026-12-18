@@ -133,7 +133,7 @@ struct NetworkInspectorView: View {
             .contentMargins(.bottom, 12, for: .scrollContent)
             .blueprintKeyboardDismissal()
             .background(BlueprintTheme.inkBackground.ignoresSafeArea())
-            .navigationTitle("Network")
+            .blueprintStickyNavigation(title: "Network")
         }
     }
 

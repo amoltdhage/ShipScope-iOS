@@ -6,20 +6,45 @@ final class ShipScopeUITests: XCTestCase {
     }
 
     @MainActor
-    func testLaunchAndNavigateAllFiveTabs() {
+    func testLaunchAndNavigateAllFiveTabsWithSelectionAndStickyNav() {
         let app = XCUIApplication()
         app.launch()
 
         let tabBar = app.tabBars.firstMatch
         XCTAssertTrue(tabBar.waitForExistence(timeout: 5))
 
-        for label in ["Network", "Metrics", "Audit", "Settings", "Crashes"] {
-            let button = tabBar.buttons[label]
-            XCTAssertTrue(button.exists, "Missing tab button: \(label)")
+        let crashesTab = tabBar.buttons["Crashes"]
+        XCTAssertTrue(crashesTab.isSelected)
+
+        let tabAssertions: [(tab: String, navTitle: String)] = [
+            ("Network", "Network"),
+            ("Metrics", "Performance"),
+            ("Audit", "Accessibility"),
+            ("Settings", "Settings"),
+            ("Crashes", "Crash Analyzer")
+        ]
+
+        var previousTab = crashesTab
+        for item in tabAssertions {
+            let button = tabBar.buttons[item.tab]
+            XCTAssertTrue(button.exists, "Missing tab button: \(item.tab)")
             button.tap()
+            XCTAssertTrue(button.isSelected, "Tab \(item.tab) should be selected after tap")
+            XCTAssertFalse(previousTab.isSelected, "Previous tab should be deselected")
+            XCTAssertTrue(app.navigationBars[item.navTitle].waitForExistence(timeout: 5))
+            previousTab = button
         }
 
+        // Scroll Accessibility view and verify sticky navigation title remains visible
         tabBar.buttons["Audit"].tap()
+        let scrollView = app.scrollViews.firstMatch
+        XCTAssertTrue(scrollView.waitForExistence(timeout: 5))
+        scrollView.swipeUp()
+
+        let a11yNavBar = app.navigationBars["Accessibility"]
+        XCTAssertTrue(a11yNavBar.exists)
+        XCTAssertTrue(a11yNavBar.staticTexts["Accessibility"].exists)
+
         let contrastReadout = app.staticTexts["a11y.contrastRatio"]
         XCTAssertTrue(contrastReadout.waitForExistence(timeout: 5))
 

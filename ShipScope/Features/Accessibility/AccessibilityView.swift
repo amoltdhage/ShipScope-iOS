@@ -82,7 +82,7 @@ struct AccessibilityView: View {
             .contentMargins(.bottom, 12, for: .scrollContent)
             .blueprintKeyboardDismissal()
             .background(BlueprintTheme.inkBackground.ignoresSafeArea())
-            .navigationTitle("Accessibility")
+            .blueprintStickyNavigation(title: "Accessibility")
         }
     }
 

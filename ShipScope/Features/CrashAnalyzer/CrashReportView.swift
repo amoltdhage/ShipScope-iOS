@@ -29,8 +29,7 @@ struct CrashReportView: View {
         }
         .contentMargins(.bottom, 12, for: .scrollContent)
         .background(BlueprintTheme.inkBackground.ignoresSafeArea())
-        .navigationTitle(report.processName)
-        .navigationBarTitleDisplayMode(.inline)
+        .blueprintStickyNavigation(title: report.processName, displayMode: .inline)
         .toolbar {
             ToolbarItemGroup(placement: .topBarTrailing) {
                 Button {

@@ -46,7 +46,7 @@ struct PerformanceView: View {
             }
             .contentMargins(.bottom, 12, for: .scrollContent)
             .background(BlueprintTheme.inkBackground.ignoresSafeArea())
-            .navigationTitle("Performance")
+            .blueprintStickyNavigation(title: "Performance")
             .onAppear {
                 monitor.startSampling()
             }
