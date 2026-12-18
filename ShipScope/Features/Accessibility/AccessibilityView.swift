@@ -76,10 +76,9 @@ struct AccessibilityView: View {
                     voiceOverGuideCard
                 }
                 .padding(.horizontal, 16)
-                .padding(.top, 8)
-                .padding(.bottom, 20)
+                .padding(.top, 12)
+                .padding(.bottom, 16)
             }
-            .contentMargins(.bottom, 12, for: .scrollContent)
             .blueprintKeyboardDismissal()
             .background(BlueprintTheme.inkBackground.ignoresSafeArea())
             .blueprintStickyNavigation(title: "Accessibility")

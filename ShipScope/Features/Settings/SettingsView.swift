@@ -23,10 +23,9 @@ struct SettingsView: View {
                     privacyAndCreditsCard
                 }
                 .padding(.horizontal, 16)
-                .padding(.top, 8)
-                .padding(.bottom, 20)
+                .padding(.top, 12)
+                .padding(.bottom, 16)
             }
-            .contentMargins(.bottom, 12, for: .scrollContent)
             .background(BlueprintTheme.inkBackground.ignoresSafeArea())
             .blueprintStickyNavigation(title: "Settings")
         }
@@ -65,7 +64,7 @@ struct SettingsView: View {
                 .accessibilityIdentifier("settings.logFontPicker")
             }
 
-            TerminalBlock(text: "0  ShopMate  0x104a3b000 CartViewController.applyDiscount() + 344")
+            TerminalBlock(text: "0  ShopMate  0x104a3b000 applyDiscount() + 344")
 
             if hasDismissedSampleHint {
                 Button("Show Sample Crash Hint Again") {

@@ -6,37 +6,44 @@ final class ShipScopeUITests: XCTestCase {
     }
 
     @MainActor
-    func testLaunchAndNavigateAllFiveTabsWithSelectionAndStickyNav() {
+    func testDockedTabBarNonOverlapStickyNavAndAllScreens() {
         let app = XCUIApplication()
         app.launch()
 
-        let tabBar = app.tabBars.firstMatch
-        XCTAssertTrue(tabBar.waitForExistence(timeout: 5))
-
-        let crashesTab = tabBar.buttons["Crashes"]
+        let crashesTab = app.buttons["tab.crashes"]
+        XCTAssertTrue(crashesTab.waitForExistence(timeout: 5))
         XCTAssertTrue(crashesTab.isSelected)
 
-        let tabAssertions: [(tab: String, navTitle: String)] = [
-            ("Network", "Network"),
-            ("Metrics", "Performance"),
-            ("Audit", "Accessibility"),
-            ("Settings", "Settings"),
-            ("Crashes", "Crash Analyzer")
+        // Verify scroll container stays cleanly above the docked tab bar (no overlap)
+        let initialScroll = app.scrollViews.firstMatch
+        XCTAssertTrue(initialScroll.waitForExistence(timeout: 5))
+        XCTAssertLessThanOrEqual(initialScroll.frame.maxY, crashesTab.frame.minY + 1.0)
+
+        attachScreenshot(named: "01-crashes", from: app)
+
+        let tabAssertions: [(id: String, navTitle: String, shot: String)] = [
+            ("tab.network", "Network", "02-network"),
+            ("tab.metrics", "Performance", "03-performance"),
+            ("tab.audit", "Accessibility", "04-accessibility"),
+            ("tab.settings", "Settings", "05-settings"),
+            ("tab.crashes", "Crash Analyzer", "01-crashes-return")
         ]
 
         var previousTab = crashesTab
         for item in tabAssertions {
-            let button = tabBar.buttons[item.tab]
-            XCTAssertTrue(button.exists, "Missing tab button: \(item.tab)")
+            let button = app.buttons[item.id]
+            XCTAssertTrue(button.exists, "Missing tab button: \(item.id)")
             button.tap()
-            XCTAssertTrue(button.isSelected, "Tab \(item.tab) should be selected after tap")
+            XCTAssertTrue(button.isSelected, "Tab \(item.id) should be selected after tap")
             XCTAssertFalse(previousTab.isSelected, "Previous tab should be deselected")
             XCTAssertTrue(app.navigationBars[item.navTitle].waitForExistence(timeout: 5))
+            attachScreenshot(named: item.shot, from: app)
             previousTab = button
         }
 
-        // Scroll Accessibility view and verify sticky navigation title remains visible
-        tabBar.buttons["Audit"].tap()
+        // Scroll Accessibility view and verify sticky navigation title remains visible & above tab bar
+        let auditTab = app.buttons["tab.audit"]
+        auditTab.tap()
         let scrollView = app.scrollViews.firstMatch
         XCTAssertTrue(scrollView.waitForExistence(timeout: 5))
         scrollView.swipeUp()
@@ -44,11 +51,13 @@ final class ShipScopeUITests: XCTestCase {
         let a11yNavBar = app.navigationBars["Accessibility"]
         XCTAssertTrue(a11yNavBar.exists)
         XCTAssertTrue(a11yNavBar.staticTexts["Accessibility"].exists)
+        XCTAssertLessThanOrEqual(scrollView.frame.maxY, auditTab.frame.minY + 1.0)
+        attachScreenshot(named: "04-accessibility-scrolled", from: app)
 
         let contrastReadout = app.staticTexts["a11y.contrastRatio"]
         XCTAssertTrue(contrastReadout.waitForExistence(timeout: 5))
 
-        tabBar.buttons["Network"].tap()
+        app.buttons["tab.network"].tap()
         XCTAssertTrue(app.buttons["network.sendButton"].waitForExistence(timeout: 5))
     }
 
@@ -69,5 +78,14 @@ final class ShipScopeUITests: XCTestCase {
         XCTAssertTrue(reportHeader.waitForExistence(timeout: 10))
         XCTAssertEqual(reportHeader.label, "ShopMate [4312]")
         XCTAssertTrue(app.navigationBars["ShopMate"].exists)
+        attachScreenshot(named: "06-crash-report", from: app)
+    }
+
+    @MainActor
+    private func attachScreenshot(named name: String, from app: XCUIApplication) {
+        let attachment = XCTAttachment(screenshot: app.screenshot())
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
     }
 }

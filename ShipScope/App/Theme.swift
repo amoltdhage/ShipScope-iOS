@@ -119,21 +119,26 @@ enum BlueprintNavigation {
             ? UIColor(red: 0xF2 / 255.0, green: 0xC9 / 255.0, blue: 0x4C / 255.0, alpha: 1)
             : UIColor(red: 0xB0 / 255.0, green: 0x7E / 255.0, blue: 0x00 / 255.0, alpha: 1)
 
-        // Standard (scrolled / sticky inline) navigation appearance: opaque surface + hairline separator
-        let standardNav = UINavigationBarAppearance()
-        standardNav.configureWithOpaqueBackground()
-        standardNav.backgroundColor = background
-        standardNav.shadowColor = hairline
-        standardNav.titleTextAttributes = [.foregroundColor: textPrimary]
-        standardNav.largeTitleTextAttributes = [.foregroundColor: textPrimary]
+        // Sticky inline navigation appearance: opaque surface + 1pt hairline separator at all scroll offsets
+        let navAppearance = UINavigationBarAppearance()
+        navAppearance.configureWithOpaqueBackground()
+        navAppearance.backgroundColor = background
+        navAppearance.shadowColor = hairline
+        navAppearance.titleTextAttributes = [.foregroundColor: textPrimary]
+        navAppearance.largeTitleTextAttributes = [.foregroundColor: textPrimary]
 
-        UINavigationBar.appearance().standardAppearance = standardNav
-        UINavigationBar.appearance().compactAppearance = standardNav
-        UINavigationBar.appearance().scrollEdgeAppearance = nil
+        UINavigationBar.appearance().standardAppearance = navAppearance
+        UINavigationBar.appearance().compactAppearance = navAppearance
+        UINavigationBar.appearance().scrollEdgeAppearance = navAppearance
+        UINavigationBar.appearance().compactScrollEdgeAppearance = navAppearance
 
-        // Tab bar appearance: clear selected vs unselected contrast across all tabs
+        // Tab bar appearance fallback
         let tabAppearance = UITabBarAppearance()
-        tabAppearance.configureWithDefaultBackground()
+        tabAppearance.configureWithOpaqueBackground()
+        tabAppearance.backgroundColor = isDark
+            ? UIColor(red: 0x18 / 255.0, green: 0x1C / 255.0, blue: 0x1A / 255.0, alpha: 1)
+            : UIColor(red: 0xFF / 255.0, green: 0xFF / 255.0, blue: 0xFF / 255.0, alpha: 1)
+        tabAppearance.shadowColor = hairline
         let itemAppearances = [
             tabAppearance.stackedLayoutAppearance,
             tabAppearance.inlineLayoutAppearance,
@@ -170,13 +175,15 @@ enum BlueprintNavigation {
 }
 
 extension View {
-    /// Ensures the navigation title remains visible and anchored cleanly while scrolling.
+    /// Pins a compact sticky navigation header with opaque Blueprint styling and no excessive top gap.
     func blueprintStickyNavigation(
         title: String,
-        displayMode: NavigationBarItem.TitleDisplayMode = .large
+        displayMode: NavigationBarItem.TitleDisplayMode = .inline
     ) -> some View {
         self
             .navigationTitle(title)
             .navigationBarTitleDisplayMode(displayMode)
+            .toolbarBackground(BlueprintTheme.inkBackground, for: .navigationBar)
+            .toolbarBackground(.visible, for: .navigationBar)
     }
 }

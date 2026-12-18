@@ -41,10 +41,9 @@ struct PerformanceView: View {
                     lifecycleCard
                 }
                 .padding(.horizontal, 16)
-                .padding(.top, 8)
-                .padding(.bottom, 20)
+                .padding(.top, 12)
+                .padding(.bottom, 16)
             }
-            .contentMargins(.bottom, 12, for: .scrollContent)
             .background(BlueprintTheme.inkBackground.ignoresSafeArea())
             .blueprintStickyNavigation(title: "Performance")
             .onAppear {
@@ -57,9 +56,18 @@ struct PerformanceView: View {
     }
 
     private var memoryCard: some View {
-        ScopeCard(overline: "Memory") {
+        let effectiveTone: StatusTone = monitor.isAvailableMemorySupported ? memoryTone : .info
+        let statusLabel = monitor.isAvailableMemorySupported ? monitor.guidance.level.rawValue : "Simulator"
+        let headroomLabel = monitor.isAvailableMemorySupported
+            ? String(format: "%.0f MB", monitor.availableMemoryMB)
+            : "Unbounded"
+        let guidanceText = monitor.isAvailableMemorySupported
+            ? monitor.guidance.message
+            : "iOS Simulator does not enforce per-process Jetsam limits; available headroom is measured via os_proc_available_memory() on physical hardware."
+
+        return ScopeCard(overline: "Memory") {
             HStack {
-                StatusChip(monitor.guidance.level.rawValue, tone: memoryTone)
+                StatusChip(statusLabel, tone: effectiveTone)
                 Spacer()
                 Text(String(format: "Peak %.1f MB", monitor.peakResidentMemoryMB))
                     .font(.system(.caption2, design: .monospaced))
@@ -71,24 +79,24 @@ struct PerformanceView: View {
                 value: monitor.residentMemoryMB,
                 maxValue: 2048,
                 formattedValue: String(format: "%.1f MB", monitor.residentMemoryMB),
-                tone: memoryTone
+                tone: effectiveTone
             )
 
             MeterBar(
                 label: "Available Headroom",
-                value: monitor.availableMemoryMB,
+                value: monitor.isAvailableMemorySupported ? monitor.availableMemoryMB : 2048,
                 maxValue: 2048,
-                formattedValue: String(format: "%.0f MB", monitor.availableMemoryMB),
-                tone: monitor.availableMemoryMB < 200 ? .warn : .ok
+                formattedValue: headroomLabel,
+                tone: monitor.isAvailableMemorySupported ? (monitor.availableMemoryMB < 200 ? .warn : .ok) : .info
             )
 
             SparklinePlot(
                 samples: monitor.memoryHistoryMB,
                 maxValue: max((monitor.memoryHistoryMB.max() ?? 100) * 1.3, 128),
-                strokeColor: memoryTone.color
+                strokeColor: effectiveTone.color
             )
 
-            Text(monitor.guidance.message)
+            Text(guidanceText)
                 .font(.caption)
                 .foregroundStyle(BlueprintTheme.textSecondary)
         }
@@ -172,6 +180,12 @@ struct PerformanceView: View {
                 }
                 .font(.caption2.weight(.medium))
                 .foregroundStyle(BlueprintTheme.accentLink)
+                .padding(.horizontal, 8)
+                .padding(.vertical, 4)
+                .background(
+                    RoundedRectangle(cornerRadius: BlueprintTheme.chipCornerRadius, style: .continuous)
+                        .fill(BlueprintTheme.inkSurfaceRaised)
+                )
             }
 
             Text("Feature demo: the polling Task starts in onAppear, enables UIDevice battery monitoring only while visible, and cancels cleanly in onDisappear.")

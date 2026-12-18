@@ -9,6 +9,7 @@ final class DeviceMetricsMonitor {
     var residentMemoryMB: Double = 0
     var peakResidentMemoryMB: Double = 0
     var availableMemoryMB: Double = 0
+    var isAvailableMemorySupported: Bool = true
     var cpuUsagePercent: Double = 0
     var peakCPUUsagePercent: Double = 0
     var memoryHistoryMB: [Double] = []
@@ -63,7 +64,14 @@ final class DeviceMetricsMonitor {
     private func captureSample() {
         residentMemoryMB = Self.readResidentMemoryMB()
         peakResidentMemoryMB = max(peakResidentMemoryMB, residentMemoryMB)
-        availableMemoryMB = Double(os_proc_available_memory()) / (1024.0 * 1024.0)
+        let rawAvailable = os_proc_available_memory()
+        if rawAvailable > 0 {
+            isAvailableMemorySupported = true
+            availableMemoryMB = Double(rawAvailable) / (1024.0 * 1024.0)
+        } else {
+            isAvailableMemorySupported = false
+            availableMemoryMB = Double(ProcessInfo.processInfo.physicalMemory) / (1024.0 * 1024.0)
+        }
 
         cpuUsagePercent = readCPUUsageDeltaPercent()
         peakCPUUsagePercent = max(peakCPUUsagePercent, cpuUsagePercent)

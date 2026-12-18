@@ -24,10 +24,9 @@ struct CrashReportView: View {
                 rawLogCard
             }
             .padding(.horizontal, 16)
-            .padding(.top, 8)
-            .padding(.bottom, 20)
+            .padding(.top, 12)
+            .padding(.bottom, 16)
         }
-        .contentMargins(.bottom, 12, for: .scrollContent)
         .background(BlueprintTheme.inkBackground.ignoresSafeArea())
         .blueprintStickyNavigation(title: report.processName, displayMode: .inline)
         .toolbar {
@@ -52,27 +51,25 @@ struct CrashReportView: View {
 
     private var summaryCard: some View {
         ScopeCard(overline: "Process & Signal") {
-            HStack(alignment: .top, spacing: 8) {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("\(report.processName)\(report.pid.map { " [\($0)]" } ?? "")")
-                        .font(BlueprintTheme.sectionTitleFont())
-                        .tracking(-0.2)
-                        .foregroundStyle(BlueprintTheme.textPrimary)
-                        .accessibilityIdentifier("crash.reportHeader")
-
-                    if let osVersion = report.osVersion {
-                        Text([osVersion, report.hardwareModel].compactMap { $0 }.joined(separator: " · "))
-                            .font(.system(.caption, design: .monospaced))
-                            .foregroundStyle(BlueprintTheme.textSecondary)
-                    }
-                }
-
-                Spacer(minLength: 4)
+            VStack(alignment: .leading, spacing: 8) {
+                Text("\(report.processName)\(report.pid.map { " [\($0)]" } ?? "")")
+                    .font(BlueprintTheme.sectionTitleFont())
+                    .tracking(-0.2)
+                    .foregroundStyle(BlueprintTheme.textPrimary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.85)
+                    .accessibilityIdentifier("crash.reportHeader")
 
                 StatusChip(
                     "\(report.kind.displayName) · \(report.severityLabel)",
                     tone: severityTone
                 )
+
+                if let osVersion = report.osVersion {
+                    Text([osVersion, report.hardwareModel].compactMap { $0 }.joined(separator: " · "))
+                        .font(.system(.caption, design: .monospaced))
+                        .foregroundStyle(BlueprintTheme.textSecondary)
+                }
             }
 
             MeterBar(
@@ -127,7 +124,7 @@ struct CrashReportView: View {
                 ForEach(Array(report.kind.causesAndFixes.enumerated()), id: \.offset) { idx, fix in
                     HStack(alignment: .top, spacing: 10) {
                         NumberBadge(index: idx + 1)
-                        Text(fix)
+                        Text(LocalizedStringKey(fix))
                             .font(.subheadline)
                             .foregroundStyle(BlueprintTheme.textPrimary)
                             .fixedSize(horizontal: false, vertical: true)
