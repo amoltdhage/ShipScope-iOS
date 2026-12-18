@@ -7,8 +7,12 @@ import UIKit
 @MainActor
 final class DeviceMetricsMonitor {
     var residentMemoryMB: Double = 0
+    var peakResidentMemoryMB: Double = 0
     var availableMemoryMB: Double = 0
     var cpuUsagePercent: Double = 0
+    var peakCPUUsagePercent: Double = 0
+    var memoryHistoryMB: [Double] = []
+    var cpuHistoryPercent: [Double] = []
     var batteryLevelPercent: Double?
     var batteryStateLabel: String = "Unknown"
     var thermalState: ProcessInfo.ThermalState = .nominal
@@ -18,6 +22,7 @@ final class DeviceMetricsMonitor {
 
     private var samplingTask: Task<Void, Never>?
     private var previousCPUTicks: (user: UInt32, system: UInt32, idle: UInt32, nice: UInt32)?
+    private let historyLimit = 30
 
     var guidance: MemoryGuidance {
         MemoryPressureAdvisor.evaluate(
@@ -48,10 +53,31 @@ final class DeviceMetricsMonitor {
         isSampling = false
     }
 
+    func resetPeaks() {
+        peakResidentMemoryMB = residentMemoryMB
+        peakCPUUsagePercent = cpuUsagePercent
+        memoryHistoryMB.removeAll()
+        cpuHistoryPercent.removeAll()
+    }
+
     private func captureSample() {
         residentMemoryMB = Self.readResidentMemoryMB()
+        peakResidentMemoryMB = max(peakResidentMemoryMB, residentMemoryMB)
         availableMemoryMB = Double(os_proc_available_memory()) / (1024.0 * 1024.0)
+
         cpuUsagePercent = readCPUUsageDeltaPercent()
+        peakCPUUsagePercent = max(peakCPUUsagePercent, cpuUsagePercent)
+
+        memoryHistoryMB.append(residentMemoryMB)
+        if memoryHistoryMB.count > historyLimit {
+            memoryHistoryMB.removeFirst(memoryHistoryMB.count - historyLimit)
+        }
+
+        cpuHistoryPercent.append(cpuUsagePercent)
+        if cpuHistoryPercent.count > historyLimit {
+            cpuHistoryPercent.removeFirst(cpuHistoryPercent.count - historyLimit)
+        }
+
         thermalState = ProcessInfo.processInfo.thermalState
 
         let rawBattery = UIDevice.current.batteryLevel

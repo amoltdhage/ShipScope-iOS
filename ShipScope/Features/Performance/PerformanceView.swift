@@ -34,14 +34,17 @@ struct PerformanceView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: 14) {
                     memoryCard
                     cpuCard
                     powerAndThermalCard
                     lifecycleCard
                 }
-                .padding(16)
+                .padding(.horizontal, 16)
+                .padding(.top, 8)
+                .padding(.bottom, 20)
             }
+            .contentMargins(.bottom, 12, for: .scrollContent)
             .background(BlueprintTheme.inkBackground.ignoresSafeArea())
             .navigationTitle("Performance")
             .onAppear {
@@ -58,7 +61,7 @@ struct PerformanceView: View {
             HStack {
                 StatusChip(monitor.guidance.level.rawValue, tone: memoryTone)
                 Spacer()
-                Text("Jetsam scale · 2048 MB")
+                Text(String(format: "Peak %.1f MB", monitor.peakResidentMemoryMB))
                     .font(.system(.caption2, design: .monospaced))
                     .foregroundStyle(BlueprintTheme.textSecondary)
             }
@@ -79,6 +82,12 @@ struct PerformanceView: View {
                 tone: monitor.availableMemoryMB < 200 ? .warn : .ok
             )
 
+            SparklinePlot(
+                samples: monitor.memoryHistoryMB,
+                maxValue: max((monitor.memoryHistoryMB.max() ?? 100) * 1.3, 128),
+                strokeColor: memoryTone.color
+            )
+
             Text(monitor.guidance.message)
                 .font(.caption)
                 .foregroundStyle(BlueprintTheme.textSecondary)
@@ -87,12 +96,26 @@ struct PerformanceView: View {
 
     private var cpuCard: some View {
         ScopeCard(overline: "CPU") {
+            HStack {
+                OverlineLabel("30s Trace")
+                Spacer()
+                Text(String(format: "Peak %.1f%%", monitor.peakCPUUsagePercent))
+                    .font(.system(.caption2, design: .monospaced))
+                    .foregroundStyle(BlueprintTheme.textSecondary)
+            }
+
             MeterBar(
                 label: "Host CPU Load",
                 value: monitor.cpuUsagePercent,
                 maxValue: 100,
                 formattedValue: String(format: "%.1f%%", monitor.cpuUsagePercent),
                 tone: cpuTone
+            )
+
+            SparklinePlot(
+                samples: monitor.cpuHistoryPercent,
+                maxValue: 100,
+                strokeColor: cpuTone.color
             )
 
             Text("Computed from HOST_CPU_LOAD_INFO tick deltas across user, system, and idle states.")
@@ -143,11 +166,62 @@ struct PerformanceView: View {
                 Text("Ticks: \(monitor.sampleCount)")
                     .font(.system(.caption, design: .monospaced))
                     .foregroundStyle(BlueprintTheme.textSecondary)
+
+                Button("Reset Peaks") {
+                    monitor.resetPeaks()
+                }
+                .font(.caption2.weight(.medium))
+                .foregroundStyle(BlueprintTheme.accentLink)
             }
 
-            Text("Feature demo: the polling Task starts in onAppear, enables UIDevice battery monitoring only while visible, and cancels cleanly in onDisappear to avoid idle CPU wakeups.")
+            Text("Feature demo: the polling Task starts in onAppear, enables UIDevice battery monitoring only while visible, and cancels cleanly in onDisappear.")
                 .font(.caption)
                 .foregroundStyle(BlueprintTheme.textSecondary)
         }
+    }
+}
+
+private struct SparklinePlot: View {
+    let samples: [Double]
+    let maxValue: Double
+    let strokeColor: Color
+
+    var body: some View {
+        GeometryReader { proxy in
+            ZStack {
+                RoundedRectangle(cornerRadius: BlueprintTheme.chipCornerRadius, style: .continuous)
+                    .fill(BlueprintTheme.terminalBackground)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: BlueprintTheme.chipCornerRadius, style: .continuous)
+                            .stroke(BlueprintTheme.inkHairline, lineWidth: 1)
+                    )
+
+                if samples.count >= 2, maxValue > 0 {
+                    Path { path in
+                        let width = proxy.size.width - 12
+                        let height = proxy.size.height - 12
+                        let count = samples.count
+
+                        for (idx, sample) in samples.enumerated() {
+                            let x = 6 + (CGFloat(idx) / CGFloat(max(count - 1, 1))) * width
+                            let clamped = min(max(sample / maxValue, 0), 1)
+                            let y = 6 + (1 - CGFloat(clamped)) * height
+                            if idx == 0 {
+                                path.move(to: CGPoint(x: x, y: y))
+                            } else {
+                                path.addLine(to: CGPoint(x: x, y: y))
+                            }
+                        }
+                    }
+                    .stroke(strokeColor, style: StrokeStyle(lineWidth: 1.75, lineCap: .round, lineJoin: .round))
+                } else {
+                    Text("Collecting trace…")
+                        .font(.system(.caption2, design: .monospaced))
+                        .foregroundStyle(BlueprintTheme.textSecondary)
+                }
+            }
+        }
+        .frame(height: 44)
+        .accessibilityHidden(true)
     }
 }

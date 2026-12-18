@@ -13,6 +13,10 @@ final class CrashAnalyzerStore {
 
     private let parser = CrashLogParser()
 
+    var hasInput: Bool {
+        !inputText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
     func analyzeCurrentInput() {
         let raw = inputText
         parseError = nil
@@ -84,7 +88,7 @@ struct CrashAnalyzerView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: 14) {
                     if !hasDismissedSampleHint {
                         sampleHintBanner
                     }
@@ -102,10 +106,27 @@ struct CrashAnalyzerView: View {
 
                     samplesCard
                 }
-                .padding(16)
+                .padding(.horizontal, 16)
+                .padding(.top, 8)
+                .padding(.bottom, 20)
             }
+            .contentMargins(.bottom, 12, for: .scrollContent)
+            .blueprintKeyboardDismissal()
             .background(BlueprintTheme.inkBackground.ignoresSafeArea())
             .navigationTitle("Crash Analyzer")
+            .toolbar {
+                if let report = store.activeReport {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button {
+                            store.isShowingReport = true
+                        } label: {
+                            Label("Last: \(report.processName)", systemImage: "doc.text.magnifyingglass")
+                                .font(.caption.weight(.medium))
+                        }
+                        .tint(BlueprintTheme.accentLink)
+                    }
+                }
+            }
             .navigationDestination(isPresented: $store.isShowingReport) {
                 if let report = store.activeReport {
                     CrashReportView(report: report)
@@ -123,20 +144,15 @@ struct CrashAnalyzerView: View {
 
     private var sampleHintBanner: some View {
         ScopeCard {
-            HStack(alignment: .top, spacing: 10) {
+            HStack(alignment: .center, spacing: 10) {
                 Image(systemName: "terminal")
                     .font(.subheadline)
                     .foregroundStyle(BlueprintTheme.accentLink)
                     .accessibilityHidden(true)
 
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Try it with a sample crash")
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(BlueprintTheme.textPrimary)
-                    Text("Pick any sample below for an instant stack-trace breakdown, or paste a .crash / .ips log.")
-                        .font(.caption)
-                        .foregroundStyle(BlueprintTheme.textSecondary)
-                }
+                Text("Pick any sample below for an instant stack-trace diagnosis, or paste a .crash / .ips log.")
+                    .font(.caption)
+                    .foregroundStyle(BlueprintTheme.textSecondary)
 
                 Spacer(minLength: 4)
 
@@ -154,14 +170,22 @@ struct CrashAnalyzerView: View {
     }
 
     private var inputCard: some View {
-        ScopeCard(overline: "Crash Log") {
+        ScopeCard {
+            HStack {
+                OverlineLabel("Crash Log")
+                Spacer()
+                Text("\(store.inputText.count) chars")
+                    .font(.system(.caption2, design: .monospaced))
+                    .foregroundStyle(BlueprintTheme.textSecondary)
+            }
+
             ZStack(alignment: .topLeading) {
                 TextEditor(text: $store.inputText)
                     .font(logFont)
                     .foregroundStyle(BlueprintTheme.terminalText)
                     .scrollContentBackground(.hidden)
                     .padding(6)
-                    .frame(minHeight: 220)
+                    .frame(minHeight: 150, maxHeight: 220)
                     .background(
                         RoundedRectangle(cornerRadius: BlueprintTheme.chipCornerRadius, style: .continuous)
                             .fill(BlueprintTheme.terminalBackground)
@@ -195,22 +219,14 @@ struct CrashAnalyzerView: View {
                         Image(systemName: "waveform.path.ecg")
                     }
                     Text(store.isAnalyzing ? "Analyzing…" : "Analyze")
-                        .fontWeight(.semibold)
                 }
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 11)
-                .foregroundStyle(BlueprintTheme.accentSignalText)
-                .background(
-                    RoundedRectangle(cornerRadius: BlueprintTheme.chipCornerRadius, style: .continuous)
-                        .fill(BlueprintTheme.accentSignal)
-                )
             }
-            .disabled(store.inputText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || store.isAnalyzing)
-            .opacity(store.inputText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? 0.45 : 1.0)
+            .buttonStyle(BlueprintPrimaryButtonStyle(isEnabled: store.hasInput && !store.isAnalyzing))
+            .disabled(!store.hasInput || store.isAnalyzing)
             .accessibilityIdentifier("crash.analyzeButton")
 
             HStack(spacing: 8) {
-                secondaryActionButton(title: "Import file", icon: "doc.badge.plus") {
+                secondaryActionButton(title: "Import", icon: "doc.badge.plus") {
                     isImportingFile = true
                 }
 
@@ -226,6 +242,7 @@ struct CrashAnalyzerView: View {
                     importErrorMessage = nil
                 }
                 .disabled(store.inputText.isEmpty && store.parseError == nil)
+                .opacity(store.inputText.isEmpty && store.parseError == nil ? 0.5 : 1.0)
             }
         }
     }
@@ -264,7 +281,7 @@ struct CrashAnalyzerView: View {
     }
 
     private var samplesCard: some View {
-        ScopeCard(overline: "Samples") {
+        ScopeCard(overline: "Sample Traces") {
             VStack(spacing: 0) {
                 ForEach(Array(SampleCrashes.all.enumerated()), id: \.element.id) { index, sample in
                     Button {

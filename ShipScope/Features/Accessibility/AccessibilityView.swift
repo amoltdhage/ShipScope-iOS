@@ -10,10 +10,10 @@ struct AccessibilityView: View {
     private let auditSummary = AccessibilityAuditor.runSelfAudit()
 
     private let voiceOverTips: [String] = [
-        "Turn on VoiceOver via triple-click side button or Control Center; navigate sequentially with right-swipe instead of tapping.",
-        "Use the Rotor (two-finger twist) set to Headings to verify every section OverlineLabel announces .isHeader.",
-        "Run Xcode Accessibility Inspector → Audit tab on every build to catch missing labels and small tap targets (< 44×44 pt).",
-        "Combine multi-part rows (such as stack frames and metric bars) with .accessibilityElement(children: .combine) so VoiceOver reads one coherent phrase.",
+        "Turn on VoiceOver via Control Center or side-button triple-click; swipe right sequentially instead of tapping elements.",
+        "Set the Rotor (two-finger twist) to Headings to verify every section OverlineLabel exposes .isHeader.",
+        "Run Xcode Accessibility Inspector → Audit tab on every build to catch missing labels and tap targets below 44×44 pt.",
+        "Combine multi-part rows like stack frames and meters with .accessibilityElement(children: .combine).",
         "Test at AX3+ Dynamic Type and Reduce Motion enabled — never clip text inside fixed-height frames."
     ]
 
@@ -25,6 +25,28 @@ struct AccessibilityView: View {
         let ratio = ContrastCalculator.contrastRatio(foreground: fg, background: bg)
         let verdict = ContrastCalculator.verdict(ratio: ratio, isLargeText: isLargeText)
         return (ratio, verdict, fg, bg)
+    }
+
+    private var foregroundPickerBinding: Binding<Color> {
+        Binding(
+            get: { Color(hex: RGBColor(hex: foregroundHex)?.hexString ?? "#E9ECE9") },
+            set: { newColor in
+                if let hex = newColor.hexString {
+                    foregroundHex = hex
+                }
+            }
+        )
+    }
+
+    private var backgroundPickerBinding: Binding<Color> {
+        Binding(
+            get: { Color(hex: RGBColor(hex: backgroundHex)?.hexString ?? "#181C1A") },
+            set: { newColor in
+                if let hex = newColor.hexString {
+                    backgroundHex = hex
+                }
+            }
+        )
     }
 
     private var dynamicTypeStepName: String {
@@ -47,14 +69,18 @@ struct AccessibilityView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: 14) {
                     selfAuditCard
                     contrastCalculatorCard
                     dynamicTypeCard
                     voiceOverGuideCard
                 }
-                .padding(16)
+                .padding(.horizontal, 16)
+                .padding(.top, 8)
+                .padding(.bottom, 20)
             }
+            .contentMargins(.bottom, 12, for: .scrollContent)
+            .blueprintKeyboardDismissal()
             .background(BlueprintTheme.inkBackground.ignoresSafeArea())
             .navigationTitle("Accessibility")
         }
@@ -102,9 +128,41 @@ struct AccessibilityView: View {
 
     private var contrastCalculatorCard: some View {
         ScopeCard(overline: "Contrast Calculator") {
-            HStack(spacing: 10) {
-                hexField(title: "Foreground", text: $foregroundHex, identifier: "a11y.fgHex")
-                hexField(title: "Background", text: $backgroundHex, identifier: "a11y.bgHex")
+            HStack(alignment: .bottom, spacing: 8) {
+                hexField(
+                    title: "Foreground",
+                    text: $foregroundHex,
+                    pickerColor: foregroundPickerBinding,
+                    identifier: "a11y.fgHex"
+                )
+
+                Button {
+                    let oldFG = foregroundHex
+                    foregroundHex = backgroundHex
+                    backgroundHex = oldFG
+                    Haptics.lightImpact()
+                } label: {
+                    Image(systemName: "arrow.left.arrow.right")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(BlueprintTheme.accentLink)
+                        .frame(width: 34, height: 34)
+                        .background(
+                            RoundedRectangle(cornerRadius: BlueprintTheme.chipCornerRadius, style: .continuous)
+                                .fill(BlueprintTheme.inkSurfaceRaised)
+                        )
+                        .overlay(
+                            RoundedRectangle(cornerRadius: BlueprintTheme.chipCornerRadius, style: .continuous)
+                                .stroke(BlueprintTheme.inkHairline, lineWidth: 1)
+                        )
+                }
+                .accessibilityLabel("Swap foreground and background colors")
+
+                hexField(
+                    title: "Background",
+                    text: $backgroundHex,
+                    pickerColor: backgroundPickerBinding,
+                    identifier: "a11y.bgHex"
+                )
             }
 
             ScrollView(.horizontal, showsIndicators: false) {
@@ -201,25 +259,37 @@ struct AccessibilityView: View {
         }
     }
 
-    private func hexField(title: String, text: Binding<String>, identifier: String) -> some View {
+    private func hexField(
+        title: String,
+        text: Binding<String>,
+        pickerColor: Binding<Color>,
+        identifier: String
+    ) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(title)
                 .font(.caption2)
                 .foregroundStyle(BlueprintTheme.textSecondary)
-            TextField("#RRGGBB", text: text)
-                .font(.system(.caption, design: .monospaced))
-                .textInputAutocapitalization(.characters)
-                .autocorrectionDisabled()
-                .padding(9)
-                .background(
-                    RoundedRectangle(cornerRadius: BlueprintTheme.chipCornerRadius, style: .continuous)
-                        .fill(BlueprintTheme.terminalBackground)
-                )
-                .overlay(
-                    RoundedRectangle(cornerRadius: BlueprintTheme.chipCornerRadius, style: .continuous)
-                        .stroke(BlueprintTheme.inkHairline, lineWidth: 1)
-                )
-                .accessibilityIdentifier(identifier)
+            HStack(spacing: 6) {
+                ColorPicker("", selection: pickerColor, supportsOpacity: false)
+                    .labelsHidden()
+                    .frame(width: 24, height: 24)
+
+                TextField("#RRGGBB", text: text)
+                    .font(.system(.caption, design: .monospaced))
+                    .textInputAutocapitalization(.characters)
+                    .autocorrectionDisabled()
+                    .accessibilityIdentifier(identifier)
+            }
+            .padding(.horizontal, 8)
+            .padding(.vertical, 6)
+            .background(
+                RoundedRectangle(cornerRadius: BlueprintTheme.chipCornerRadius, style: .continuous)
+                    .fill(BlueprintTheme.terminalBackground)
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: BlueprintTheme.chipCornerRadius, style: .continuous)
+                    .stroke(BlueprintTheme.inkHairline, lineWidth: 1)
+            )
         }
     }
 

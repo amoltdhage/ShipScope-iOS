@@ -4,6 +4,8 @@ import SwiftUI
 struct CrashReportView: View {
     let report: CrashReport
 
+    @State private var copiedReport = false
+
     private var severityTone: StatusTone {
         switch report.severityScore {
         case 80...100: .fatal
@@ -14,22 +16,36 @@ struct CrashReportView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: 14) {
                 summaryCard
                 explanationCard
                 fixesCard
                 threadsCard
+                rawLogCard
             }
-            .padding(16)
+            .padding(.horizontal, 16)
+            .padding(.top, 8)
+            .padding(.bottom, 20)
         }
+        .contentMargins(.bottom, 12, for: .scrollContent)
         .background(BlueprintTheme.inkBackground.ignoresSafeArea())
         .navigationTitle(report.processName)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
+            ToolbarItemGroup(placement: .topBarTrailing) {
+                Button {
+                    UIPasteboard.general.string = report.formattedExport()
+                    copiedReport = true
+                    Haptics.lightImpact()
+                } label: {
+                    Label(copiedReport ? "Copied" : "Copy", systemImage: copiedReport ? "checkmark" : "doc.on.doc")
+                }
+                .tint(BlueprintTheme.accentLink)
+
                 ShareLink(item: report.formattedExport()) {
                     Label("Export", systemImage: "square.and.arrow.up")
                 }
+                .tint(BlueprintTheme.accentSignal)
                 .accessibilityIdentifier("crash.exportButton")
             }
         }
@@ -37,7 +53,7 @@ struct CrashReportView: View {
 
     private var summaryCard: some View {
         ScopeCard(overline: "Process & Signal") {
-            HStack(alignment: .top) {
+            HStack(alignment: .top, spacing: 8) {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("\(report.processName)\(report.pid.map { " [\($0)]" } ?? "")")
                         .font(BlueprintTheme.sectionTitleFont())
@@ -52,7 +68,7 @@ struct CrashReportView: View {
                     }
                 }
 
-                Spacer()
+                Spacer(minLength: 4)
 
                 StatusChip(
                     "\(report.kind.displayName) · \(report.severityLabel)",
@@ -132,7 +148,7 @@ struct CrashReportView: View {
                         StatusChip("\(crashed.frames.count) frames", icon: "cpu", tone: .fatal)
                     }
 
-                    threadFrameList(crashed.frames)
+                    threadFrameList(crashed.frames, isCrashedThread: true)
                 }
             }
 
@@ -140,7 +156,7 @@ struct CrashReportView: View {
                 VStack(spacing: 8) {
                     ForEach(report.otherThreads) { thread in
                         DisclosureGroup {
-                            threadFrameList(thread.frames)
+                            threadFrameList(thread.frames, isCrashedThread: false)
                                 .padding(.top, 6)
                         } label: {
                             HStack {
@@ -161,49 +177,75 @@ struct CrashReportView: View {
         }
     }
 
-    private func threadFrameList(_ frames: [StackFrame]) -> some View {
+    private var rawLogCard: some View {
+        ScopeCard(overline: "Source") {
+            DisclosureGroup {
+                TerminalBlock(text: report.rawLog, maxHeight: 240)
+                    .padding(.top, 8)
+            } label: {
+                Text("Raw Crash Log")
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(BlueprintTheme.textPrimary)
+            }
+            .tint(BlueprintTheme.accentLink)
+        }
+    }
+
+    private func threadFrameList(_ frames: [StackFrame], isCrashedThread: Bool) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             ForEach(frames) { frame in
-                VStack(alignment: .leading, spacing: 4) {
-                    HStack(alignment: .firstTextBaseline, spacing: 6) {
-                        Text(String(format: "#%02d", frame.index))
-                            .font(.system(.caption2, design: .monospaced).weight(.semibold))
-                            .foregroundStyle(BlueprintTheme.textSecondary)
-                            .frame(width: 28, alignment: .leading)
+                let stripeColor: Color = if isCrashedThread && frame.index == 0 {
+                    BlueprintTheme.statusFatal
+                } else if frame.isAppBinary {
+                    BlueprintTheme.accentLink
+                } else {
+                    BlueprintTheme.inkHairline
+                }
 
-                        Text(frame.binary)
-                            .font(.system(.caption, design: .monospaced).weight(frame.isAppBinary ? .bold : .regular))
-                            .foregroundStyle(frame.isAppBinary ? BlueprintTheme.accentLink : BlueprintTheme.terminalText)
+                HStack(spacing: 0) {
+                    Rectangle()
+                        .fill(stripeColor)
+                        .frame(width: 3)
 
-                        Spacer()
+                    VStack(alignment: .leading, spacing: 4) {
+                        HStack(alignment: .firstTextBaseline, spacing: 6) {
+                            Text(String(format: "#%02d", frame.index))
+                                .font(.system(.caption2, design: .monospaced).weight(.semibold))
+                                .foregroundStyle(BlueprintTheme.textSecondary)
+                                .frame(width: 28, alignment: .leading)
 
-                        Text(frame.address)
-                            .font(.system(.caption2, design: .monospaced))
-                            .foregroundStyle(BlueprintTheme.textSecondary)
-                    }
+                            Text(frame.binary)
+                                .font(.system(.caption, design: .monospaced).weight(frame.isAppBinary ? .bold : .regular))
+                                .foregroundStyle(frame.isAppBinary ? BlueprintTheme.accentLink : BlueprintTheme.terminalText)
 
-                    Text(frame.symbol + (frame.offset.map { " + \($0)" } ?? ""))
-                        .font(.system(.caption, design: .monospaced))
-                        .foregroundStyle(BlueprintTheme.terminalText)
-                        .textSelection(.enabled)
+                            Spacer()
 
-                    HStack(spacing: 8) {
-                        if let location = frame.location {
-                            Text(location)
+                            Text(frame.address)
                                 .font(.system(.caption2, design: .monospaced))
                                 .foregroundStyle(BlueprintTheme.textSecondary)
                         }
-                        if frame.isSwiftRuntimeTrap {
-                            StatusChip("Swift Runtime Trap", icon: "exclamationmark.triangle.fill", tone: .warn)
+
+                        Text(frame.symbol + (frame.offset.map { " + \($0)" } ?? ""))
+                            .font(.system(.caption, design: .monospaced))
+                            .foregroundStyle(BlueprintTheme.terminalText)
+                            .textSelection(.enabled)
+
+                        HStack(spacing: 8) {
+                            if let location = frame.location {
+                                Text(location)
+                                    .font(.system(.caption2, design: .monospaced))
+                                    .foregroundStyle(BlueprintTheme.textSecondary)
+                            }
+                            if frame.isSwiftRuntimeTrap {
+                                StatusChip("Swift Runtime Trap", icon: "exclamationmark.triangle.fill", tone: .warn)
+                            }
                         }
                     }
+                    .padding(10)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                .padding(10)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .background(
-                    RoundedRectangle(cornerRadius: BlueprintTheme.chipCornerRadius, style: .continuous)
-                        .fill(BlueprintTheme.terminalBackground)
-                )
+                .background(BlueprintTheme.terminalBackground)
+                .clipShape(RoundedRectangle(cornerRadius: BlueprintTheme.chipCornerRadius, style: .continuous))
                 .overlay(
                     RoundedRectangle(cornerRadius: BlueprintTheme.chipCornerRadius, style: .continuous)
                         .stroke(

@@ -3,26 +3,30 @@ import SwiftUI
 struct SettingsView: View {
     @AppStorage("preferredTheme") private var preferredThemeRaw: String = AppColorSchemePreference.dark.rawValue
     @AppStorage("logFontScale") private var logFontScaleRaw: String = LogFontScale.medium.rawValue
+    @AppStorage("hasDismissedSampleHint") private var hasDismissedSampleHint = false
 
     private let skillsPitch: [(title: String, detail: String)] = [
-        ("Crash & Symbol Analysis", "I built a pure-Foundation parser for classic Apple .crash reports and two-part .ips JSON payloads, mapping Mach exceptions and Swift traps to actionable fixes."),
-        ("HTTP & cURL Inspection", "I isolated URLSession behind a Sendable protocol with request building, 50-entry history replay, and shell-escaped cURL export."),
-        ("Device Telemetry & Lifecycle", "I read resident footprint, available Jetsam headroom, delta CPU load, and thermal state with strict onAppear/onDisappear task cancellation."),
-        ("WCAG 2.1/2.2 AA Engineering", "I implemented the sRGB relative-luminance contrast equation and an automated self-audit verifying ShipScope's own Blueprint palette."),
-        ("Testing & Swift 6 Concurrency", "I separated pure logic into ShipScopeCore for fast unit tests alongside XCUITest smoke coverage under strict concurrency."),
-        ("Release Discipline", "I maintain weekly Wednesday TestFlight release candidates with an explicit zero-collection privacy manifest.")
+        ("Crash & Symbol Analysis", "Pure-Foundation parser for classic .crash logs and two-part .ips JSON payloads, mapping Mach exceptions and Swift traps to actionable fixes."),
+        ("HTTP & cURL Inspection", "URLSession wrapped behind a Sendable protocol with request building, 50-entry replay history, and shell-escaped cURL export."),
+        ("Device Telemetry & Lifecycle", "Reads resident footprint, available Jetsam headroom, delta CPU load, and thermal state with onAppear/onDisappear cancellation."),
+        ("WCAG 2.1/2.2 AA Engineering", "Implements the sRGB relative-luminance contrast equation and a live self-audit checking ShipScope's Blueprint palette."),
+        ("Testing & Swift 6 Concurrency", "Separates pure logic into ShipScopeCore for fast unit tests alongside XCUITest smoke coverage under strict concurrency."),
+        ("Release Discipline", "Built for weekly Wednesday TestFlight release candidates with an explicit zero-collection privacy manifest.")
     ]
 
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: 14) {
                     appearanceCard
                     aboutCard
                     privacyAndCreditsCard
                 }
-                .padding(16)
+                .padding(.horizontal, 16)
+                .padding(.top, 8)
+                .padding(.bottom, 20)
             }
+            .contentMargins(.bottom, 12, for: .scrollContent)
             .background(BlueprintTheme.inkBackground.ignoresSafeArea())
             .navigationTitle("Settings")
         }
@@ -62,12 +66,21 @@ struct SettingsView: View {
             }
 
             TerminalBlock(text: "0  ShopMate  0x104a3b000 CartViewController.applyDiscount() + 344")
+
+            if hasDismissedSampleHint {
+                Button("Show Sample Crash Hint Again") {
+                    hasDismissedSampleHint = false
+                    Haptics.lightImpact()
+                }
+                .font(.caption.weight(.medium))
+                .foregroundStyle(BlueprintTheme.accentLink)
+            }
         }
     }
 
     private var aboutCard: some View {
         ScopeCard(overline: "About This App") {
-            Text("ShipScope is my pocket iOS diagnostics bench — built 100% offline in SwiftUI without third-party dependencies.")
+            Text("ShipScope is an offline iOS diagnostics bench written in pure SwiftUI without third-party dependencies.")
                 .font(.subheadline)
                 .foregroundStyle(BlueprintTheme.textPrimary)
 
@@ -100,7 +113,7 @@ struct SettingsView: View {
                     .foregroundStyle(BlueprintTheme.textSecondary)
             }
 
-            Text("All crash parsing, contrast math, and performance sampling run locally on-device. Network requests go only to URLs you explicitly submit.")
+            Text("Crash parsing, contrast math, and performance sampling run locally on-device. Network requests go only to URLs you submit.")
                 .font(.caption)
                 .foregroundStyle(BlueprintTheme.textSecondary)
 

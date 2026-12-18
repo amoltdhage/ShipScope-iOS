@@ -14,6 +14,22 @@ extension Color {
     init(hex: String) {
         self.init(uiColor: UIColor(hexString: hex))
     }
+
+    var hexString: String? {
+        var r: CGFloat = 0
+        var g: CGFloat = 0
+        var b: CGFloat = 0
+        var a: CGFloat = 0
+        guard UIColor(self).getRed(&r, green: &g, blue: &b, alpha: &a) else {
+            return nil
+        }
+        return String(
+            format: "#%02X%02X%02X",
+            Int((min(max(r, 0), 1) * 255).rounded()),
+            Int((min(max(g, 0), 1) * 255).rounded()),
+            Int((min(max(b, 0), 1) * 255).rounded())
+        )
+    }
 }
 
 private extension UIColor {

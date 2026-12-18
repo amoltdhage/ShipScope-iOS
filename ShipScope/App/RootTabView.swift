@@ -5,7 +5,7 @@ struct RootTabView: View {
         TabView {
             CrashAnalyzerView()
                 .tabItem {
-                    Label("Crash Analyzer", systemImage: "waveform.path.ecg")
+                    Label("Crashes", systemImage: "waveform.path.ecg")
                 }
 
             NetworkInspectorView()
@@ -15,12 +15,12 @@ struct RootTabView: View {
 
             PerformanceView()
                 .tabItem {
-                    Label("Performance", systemImage: "gauge.with.needle")
+                    Label("Metrics", systemImage: "gauge.with.needle")
                 }
 
             AccessibilityView()
                 .tabItem {
-                    Label("Accessibility", systemImage: "ear")
+                    Label("Audit", systemImage: "ear")
                 }
 
             SettingsView()

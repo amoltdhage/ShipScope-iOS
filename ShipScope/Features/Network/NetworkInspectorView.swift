@@ -27,6 +27,10 @@ final class NetworkInspectorStore {
         self.service = service
     }
 
+    var hasURL: Bool {
+        !urlString.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
     var currentRequest: NetworkRequest {
         NetworkRequest(
             method: method,
@@ -34,6 +38,12 @@ final class NetworkInspectorStore {
             headers: headers,
             body: bodyText
         )
+    }
+
+    func applyPreset(method: HTTPMethod, url: String) {
+        self.method = method
+        self.urlString = url
+        self.errorMessage = nil
     }
 
     func send() {
@@ -89,12 +99,13 @@ final class NetworkInspectorStore {
 struct NetworkInspectorView: View {
     @State private var store = NetworkInspectorStore()
     @State private var copiedCurl = false
+    @State private var copiedBody = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: 14) {
                     requestCard
 
                     if let errorMessage = store.errorMessage {
@@ -115,8 +126,12 @@ struct NetworkInspectorView: View {
 
                     historyCard
                 }
-                .padding(16)
+                .padding(.horizontal, 16)
+                .padding(.top, 8)
+                .padding(.bottom, 20)
             }
+            .contentMargins(.bottom, 12, for: .scrollContent)
+            .blueprintKeyboardDismissal()
             .background(BlueprintTheme.inkBackground.ignoresSafeArea())
             .navigationTitle("Network")
         }
@@ -149,6 +164,14 @@ struct NetworkInspectorView: View {
                 )
                 .accessibilityLabel("Request URL")
                 .accessibilityIdentifier("network.urlField")
+
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    endpointChip("Todo GET", method: .get, url: "https://jsonplaceholder.typicode.com/todos/1")
+                    endpointChip("Post JSON", method: .post, url: "https://jsonplaceholder.typicode.com/posts")
+                    endpointChip("HTTP 500", method: .get, url: "https://httpstat.us/500")
+                }
+            }
 
             DisclosureGroup {
                 VStack(spacing: 8) {
@@ -242,18 +265,31 @@ struct NetworkInspectorView: View {
                         Image(systemName: "paperplane.fill")
                     }
                     Text(store.isLoading ? "Sending…" : "Send")
-                        .fontWeight(.semibold)
                 }
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 11)
-                .foregroundStyle(BlueprintTheme.accentSignalText)
+            }
+            .buttonStyle(BlueprintPrimaryButtonStyle(isEnabled: store.hasURL && !store.isLoading))
+            .disabled(!store.hasURL || store.isLoading)
+            .accessibilityIdentifier("network.sendButton")
+        }
+    }
+
+    private func endpointChip(_ title: String, method: HTTPMethod, url: String) -> some View {
+        Button {
+            store.applyPreset(method: method, url: url)
+        } label: {
+            Text(title)
+                .font(.caption2.weight(.medium))
+                .foregroundStyle(BlueprintTheme.accentLink)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 5)
                 .background(
                     RoundedRectangle(cornerRadius: BlueprintTheme.chipCornerRadius, style: .continuous)
-                        .fill(BlueprintTheme.accentSignal)
+                        .fill(BlueprintTheme.inkSurfaceRaised)
                 )
-            }
-            .disabled(store.isLoading || store.urlString.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-            .accessibilityIdentifier("network.sendButton")
+                .overlay(
+                    RoundedRectangle(cornerRadius: BlueprintTheme.chipCornerRadius, style: .continuous)
+                        .stroke(BlueprintTheme.inkHairline, lineWidth: 1)
+                )
         }
     }
 
@@ -270,6 +306,17 @@ struct NetworkInspectorView: View {
                 Text("\(response.formattedLatency) · \(response.formattedByteSize)")
                     .font(.system(.caption, design: .monospaced))
                     .foregroundStyle(BlueprintTheme.textSecondary)
+
+                Button {
+                    UIPasteboard.general.string = response.prettyPrintedBody
+                    copiedBody = true
+                    Haptics.lightImpact()
+                } label: {
+                    Image(systemName: copiedBody ? "checkmark" : "doc.on.doc")
+                        .font(.caption)
+                        .foregroundStyle(BlueprintTheme.accentLink)
+                }
+                .accessibilityLabel("Copy response body")
             }
 
             TerminalBlock(text: response.prettyPrintedBody, maxHeight: 260)
